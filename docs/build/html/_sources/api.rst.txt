@@ -1,0 +1,64 @@
+API Reference
+=============
+
+This section provides detailed documentation for all classes, methods, and functions in the My Torch library.
+
+Core Neural Network Components
+-------------------------------
+
+Network Class
+~~~~~~~~~~~~~
+
+.. autoclass:: my_torch.network.Network
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :member-order: bysource
+
+Layer Class
+~~~~~~~~~~~
+
+.. autoclass:: my_torch.layer.Layer
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :member-order: bysource
+
+Activation Functions
+~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: my_torch.activations
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Training Module
+---------------
+
+Trainer Class
+~~~~~~~~~~~~~
+
+.. autoclass:: training.trainer.Trainer
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :member-order: bysource
+
+Utility Functions
+-----------------
+
+FEN Encoding
+~~~~~~~~~~~~
+
+.. automodule:: utils.fen
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Data Loading
+~~~~~~~~~~~~
+
+.. automodule:: utils.data_loader
+   :members:
+   :undoc-members:
+   :show-inheritance:

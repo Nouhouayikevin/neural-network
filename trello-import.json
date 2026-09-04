@@ -1,0 +1,232 @@
+[
+    {
+        "name": "Core Library (my_torch)",
+        "cards": [
+            {
+                "name": "feat: Add automated training script and diverse chess datasets, modifying net...",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-21\n**Commit:** ca8024b\n\n**Details:**\nfeat: Add automated training script and diverse chess datasets, modifying network and processing files.",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Iupdate network and processing logic, and switch model serialization fr...",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-21\n**Commit:** 193b622\n\n**Details:**\nfeat: Iupdate network and processing logic, and switch model serialization from JSON to binary.",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Add new my_torch_network.json",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-19\n**Commit:** de7feb8\n\n**Details:**\nfeat: Add new my_torch_network.json",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "Enhance dataset loading and network architecture",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-18\n**Commit:** 3f08a3c\n\n**Details:**\nEnhance dataset loading and network architecture",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: implement FEN and label encoding module Added a dedicated encoding modu...",
+                "desc": "**Author:** OKE Julcinia\n**Date:** 2025-12-17\n**Commit:** bae4662\n\n**Details:**\nfeat: implement FEN and label encoding module Added a dedicated encoding module to translate symbolic chessboard representations (FEN) and supervision labels into numerical vectors suitable for neural network training and inference.",
+                "labels": [
+                    {
+                        "name": "OKE Julcinia",
+                        "color": "green"
+                    }
+                ]
+            },
+            {
+                "name": "feat: implement prediction mode for chessboard evaluation Introduced a Predic...",
+                "desc": "**Author:** OKE Julcinia\n**Date:** 2025-12-17\n**Commit:** 73cfc76\n\n**Details:**\nfeat: implement prediction mode for chessboard evaluation Introduced a PredictionMode class responsible for loading a pre-trained neural network and performing inference on chessboard datasets. Predictions are computed in batch and mapped to human-readable classes. This completes the inference pipeline of the analyzer.",
+                "labels": [
+                    {
+                        "name": "OKE Julcinia",
+                        "color": "green"
+                    }
+                ]
+            },
+            {
+                "name": "Fix: add a new method to the Network class",
+                "desc": "**Author:** VIGNON renaud-marie\n**Date:** 2025-12-16\n**Commit:** fd785e9\n\n**Details:**\nFix: add a new method to the Network class",
+                "labels": [
+                    {
+                        "name": "VIGNON renaud-marie",
+                        "color": "orange"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Implement neural network backward pass",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-16\n**Commit:** 7e2aa54\n\n**Details:**\nfeat: Implement neural network backward pass",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Implement core neural network training and prediction logic, and add pr...",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-14\n**Commit:** 030bca7\n\n**Details:**\nfeat: Implement core neural network training and prediction logic, and add project plan.",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Enhance neural network functionality with activation functions, layer i...",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-14\n**Commit:** 5d5369b\n\n**Details:**\nfeat: Enhance neural network functionality with activation functions, layer initialization, and model persistence",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Add initial neural network structure with activation functions, layers,...",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-14\n**Commit:** 0df8868\n\n**Details:**\nfeat: Add initial neural network structure with activation functions, layers, and training utilities",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Data Processing",
+        "cards": [
+            {
+                "name": "refactor: Comment out print statements for cleaner output during training and...",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-18\n**Commit:** 602a2d3\n\n**Details:**\nrefactor: Comment out print statements for cleaner output during training and data loading",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Implement FEN data loading in `data_loader.py` using `encode_fen` and `...",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-18\n**Commit:** 26e3e7c\n\n**Details:**\nfeat: Implement FEN data loading in `data_loader.py` using `encode_fen` and `encode_label`",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Add new chess position datasets (check, checkmate, nothing) and project...",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-11\n**Commit:** a602e1b\n\n**Details:**\nfeat: Add new chess position datasets (check, checkmate, nothing) and project documentation PDFs.",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Training & Optimization",
+        "cards": [
+            {
+                "name": "feat: Add benchmark runner and related files for model evaluation",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2026-01-03\n**Commit:** 736ef87\n\n**Details:**\nfeat: Add benchmark runner and related files for model evaluation",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "feat: Introduce automated training, new datasets, and model",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-21\n**Commit:** f5087f2\n\n**Details:**\nfeat: Introduce automated training, new datasets, and model",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "define the trainer class",
+                "desc": "**Author:** VIGNON renaud-marie\n**Date:** 2025-12-16\n**Commit:** 8219521\n\n**Details:**\ndefine the trainer class",
+                "labels": [
+                    {
+                        "name": "VIGNON renaud-marie",
+                        "color": "orange"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Project Management",
+        "cards": [
+            {
+                "name": "OKE",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2026-01-07\n**Commit:** 3d28fff\n\n**Details:**\nOKE",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "Implement feature X to enhance user experience and optimize performance",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-19\n**Commit:** c936dc1\n\n**Details:**\nImplement feature X to enhance user experience and optimize performance",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "Implement feature X to enhance user experience and optimize performance",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-19\n**Commit:** 5641060\n\n**Details:**\nImplement feature X to enhance user experience and optimize performance",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            },
+            {
+                "name": "Implement feature X to enhance user experience and optimize performance",
+                "desc": "**Author:** NOUHOUAYI K\u00e9vin\n**Date:** 2025-12-18\n**Commit:** 14f6df8\n\n**Details:**\nImplement feature X to enhance user experience and optimize performance",
+                "labels": [
+                    {
+                        "name": "NOUHOUAYI K\u00e9vin",
+                        "color": "blue"
+                    }
+                ]
+            }
+        ]
+    }
+]

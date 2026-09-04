@@ -1,0 +1,136 @@
+{
+  "name": "Chess AI Project",
+  "defaultLists": false,
+  "labels": [
+    { "name": "NOUHOUAYI Kévin", "color": "blue", "id": "lab_kevin" },
+    { "name": "OKE Julcinia", "color": "green", "id": "lab_julcinia" },
+    { "name": "VIGNON renaud-marie", "color": "orange", "id": "lab_vignon" }
+  ],
+  "lists": [
+    {
+      "name": "Core Library (my_torch)",
+      "cards": [
+        {
+          "name": "feat: Add automated training script and diverse chess datasets",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-21\n**Commit:** ca8024b\n\nfeat: Add automated training script and diverse chess datasets, modifying network and processing files.",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: Iupdate network and processing logic",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-21\n**Commit:** 193b622\n\nfeat: Iupdate network and processing logic, and switch model serialization from JSON to binary.",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: Add new my_torch_network.json",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-19\n**Commit:** de7feb8",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "Enhance dataset loading and network architecture",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-18\n**Commit:** 3f08a3c",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: implement FEN and label encoding module",
+          "desc": "**Author:** OKE Julcinia\n**Date:** 2025-12-17\n**Commit:** bae4662\n\nfeat: implement FEN and label encoding module Added a dedicated encoding module to translate symbolic chessboard representations (FEN) and supervision labels into numerical vectors suitable for neural network training and inference.",
+          "idLabels": ["lab_julcinia"]
+        },
+        {
+          "name": "feat: implement prediction mode for chessboard evaluation",
+          "desc": "**Author:** OKE Julcinia\n**Date:** 2025-12-17\n**Commit:** 73cfc76\n\nfeat: implement prediction mode for chessboard evaluation Introduced a PredictionMode class responsible for loading a pre-trained neural network and performing inference on chessboard datasets.",
+          "idLabels": ["lab_julcinia"]
+        },
+        {
+          "name": "Fix: add a new method to the Network class",
+          "desc": "**Author:** VIGNON renaud-marie\n**Date:** 2025-12-16\n**Commit:** fd785e9",
+          "idLabels": ["lab_vignon"]
+        },
+        {
+          "name": "feat: Implement neural network backward pass",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-16\n**Commit:** 7e2aa54",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: Implement core neural network training",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-14\n**Commit:** 030bca7",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: Enhance neural network functionality",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-14\n**Commit:** 5d5369b",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: Add initial neural network structure",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-14\n**Commit:** 0df8868",
+          "idLabels": ["lab_kevin"]
+        }
+      ]
+    },
+    {
+      "name": "Data Processing",
+      "cards": [
+        {
+          "name": "refactor: Comment out print statements",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-18\n**Commit:** 602a2d3",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: Implement FEN data loading",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-18\n**Commit:** 26e3e7c",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: Add new chess position datasets",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-11\n**Commit:** a602e1b",
+          "idLabels": ["lab_kevin"]
+        }
+      ]
+    },
+    {
+      "name": "Training & Optimization",
+      "cards": [
+        {
+          "name": "feat: Add benchmark runner",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2026-01-03\n**Commit:** 736ef87",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "feat: Introduce automated training",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-21\n**Commit:** f5087f2",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "define the trainer class",
+          "desc": "**Author:** VIGNON renaud-marie\n**Date:** 2025-12-16\n**Commit:** 8219521",
+          "idLabels": ["lab_vignon"]
+        }
+      ]
+    },
+    {
+      "name": "Project Management",
+      "cards": [
+        {
+          "name": "OKE - Task",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2026-01-07\n**Commit:** 3d28fff",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "Implement feature X - UX",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-19\n**Commit:** c936dc1",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "Implement feature X - Performance 1",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-19\n**Commit:** 5641060",
+          "idLabels": ["lab_kevin"]
+        },
+        {
+          "name": "Implement feature X - Performance 2",
+          "desc": "**Author:** NOUHOUAYI Kévin\n**Date:** 2025-12-18\n**Commit:** 14f6df8",
+          "idLabels": ["lab_kevin"]
+        }
+      ]
+    }
+  ]
+}
