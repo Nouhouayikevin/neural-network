@@ -68,12 +68,11 @@ class Layer:
         """
         Compute backward pass: Calculate gradients and update weights.
         Return input_error for the previous layer.
-        output_error is dE/dA (Gradient from next layer relative to Activation)
         """
         if self.dropout_rate > 0.0 and self.dropout_mask is not None:
              output_error *= self.dropout_mask
              
-        # dE/dZ = dE/dA * dA/dZ
+        # dE/dZ calculation
         if self.activation == "relu":
             d_activation = Activation.relu_prime(self.z_combined)
             d_z = output_error * d_activation
@@ -85,15 +84,9 @@ class Layer:
         else:
             d_z = output_error
 
-        # W keeps map input -> output
-        # dE/dW = Input.T . dE/dZ
-        # Input: (Batch, In), dZ: (Batch, Out) -> dW: (In, Out)
-        batch_size = output_error.shape[0]
+        grad_weights = np.dot(self.input_data.T, d_z)
+        grad_biases = np.sum(d_z, axis=0, keepdims=True)
         
-        grad_weights = np.dot(self.input_data.T, d_z) / batch_size
-        grad_biases = np.sum(d_z, axis=0, keepdims=True) / batch_size
-        
-        # dE/dInput = dE/dZ . W.T
         input_error = np.dot(d_z, self.weights.T)
         
         self.weights -= learning_rate * grad_weights

@@ -36,7 +36,7 @@ def get_dataset_files():
         
         # Split lines and filter empty strings
         files = [f for f in result.stdout.split('\n') if f.strip()]
-        return sorted(["dataset/all.txt"])
+        return sorted(files)
         
     except subprocess.CalledProcessError as e:
         print(f"❌ Error executing find command: {e}")

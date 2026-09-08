@@ -7,60 +7,54 @@
 
 import numpy as np
 
-PIECE_MAP = {
-    'P': 1,  'N': 2,  'B': 3,  'R': 4,  'Q': 5,  'K': 6,
-    'p': -1, 'n': -2, 'b': -3, 'r': -4, 'q': -5, 'k': -6
+PIECE_INDEX = {
+    'P': 0, 'N': 1, 'B': 2, 'R': 3, 'Q': 4, 'K': 5,
+    'p': 6, 'n': 7, 'b': 8, 'r': 9, 'q': 10, 'k': 11
 }
 
 LABEL_MAP = {
-    "Nothing":   np.array([1, 0, 0], dtype=np.float32),
-    "Check":     np.array([0, 1, 0], dtype=np.float32),
-    "Checkmate": np.array([0, 0, 1], dtype=np.float32)
+    "Nothing":         np.array([1, 0, 0, 0, 0], dtype=np.float32),
+    "Check White":     np.array([0, 1, 0, 0, 0], dtype=np.float32),
+    "Check Black":     np.array([0, 0, 1, 0, 0], dtype=np.float32),
+    "Checkmate White": np.array([0, 0, 0, 1, 0], dtype=np.float32),
+    "Checkmate Black": np.array([0, 0, 0, 0, 1], dtype=np.float32)
 }
-
 
 def encode_fen(board_fen: str) -> np.ndarray:
     """
-    Encode only the plateau portion of the FEN
-    numpy vector of size (64,)
+    Transforme la string FEN en vecteur One-Hot de taille 768.
+    (64 cases * 12 types de pièces)
     """
-    encoded = []
+    input_vector = np.zeros(768, dtype=np.float32)
+    
+    rows = board_fen.split('/')
+    if len(rows) != 8:
+         raise ValueError(f"Invalid FEN rows: {board_fen}")
 
-    for row in board_fen.split('/'):
+    current_square = 0 # De 0 à 63
+
+    for row in rows:
         for char in row:
             if char.isdigit():
-                encoded.extend([0] * int(char))
-            elif char in PIECE_MAP:
-                encoded.append(PIECE_MAP[char])
+                current_square += int(char)
+            elif char in PIECE_INDEX:
+                piece_id = PIECE_INDEX[char]
+                
+                feature_index = (current_square * 12) + piece_id
+                
+                if feature_index < 768:
+                    input_vector[feature_index] = 1.0
+                
+                current_square += 1
             else:
-                raise ValueError(f"Invalid FEN character: {char}")
+                pass
 
-    if len(encoded) != 64:
-        raise ValueError("Invalid FEN: board does not contain 64 squares")
-
-    return np.array(encoded, dtype=np.float32)
-
+    return input_vector
 
 def encode_label(label: str) -> np.ndarray:
     """
     Encode a text label as a one-hot vector
     """
     if label not in LABEL_MAP:
-        raise ValueError(f"Unknown label: {label}")
-
+        return LABEL_MAP["Nothing"]
     return LABEL_MAP[label]
-
-
-"""
-def fen_to_tensor(fen: str) -> np.ndarray:
-    
-    Parses a FEN string into a numerical vector.
-    Implement the mapping (Board -> Array).
-    
-    return np.zeros(64)
-
-def label_to_vector(label: str) -> np.ndarray:
-    
-    Converts 'Check', 'Checkmate', 'Nothing' to one  vector.
-    return np.zeros(3)
-"""

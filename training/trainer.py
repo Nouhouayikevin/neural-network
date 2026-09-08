@@ -5,14 +5,6 @@
 ## trainer.py
 ##
 
-
-##
-## EPITECH PROJECT, 2025
-## G-CNA-500-COT-5-1-neuralnetwork-22
-## File description:
-## trainer.py
-##
-
 import numpy as np
 from my_torch.network import Network
 
@@ -21,24 +13,26 @@ class Trainer:
         self.network = network
         self.learning_rate = learning_rate
         self.batch_size = batch_size
-        self.history = []  # Pour stocker les courbes d'erreur si besoin plus tard
+        self.history = [] 
 
     def _get_mini_batches(self, X: np.ndarray, y: np.ndarray):
         """
-        Méthode privée pour générer les mini-batchs (Ta logique Sgd).
+        Génère des mini-batchs aléatoires.
         """
         n_samples = X.shape[0]
         indices = np.arange(n_samples)
-        np.random.shuffle(indices)  # Le shuffle crucial !
+        np.random.shuffle(indices)
         
         for start_idx in range(0, n_samples, self.batch_size):
             end_idx = min(start_idx + self.batch_size, n_samples)
             batch_indices = indices[start_idx:end_idx]
+            
+            # On yield une copie pour éviter les problèmes de référence
             yield X[batch_indices], y[batch_indices]
 
-    def tsrain(self, x_train: np.ndarray, y_train: np.ndarray, epochs: int, x_val=None, y_val=None) -> None:
+    def train(self, x_train: np.ndarray, y_train: np.ndarray, epochs: int, x_val=None, y_val=None) -> None:
         """
-        Main training loop with Mini-Batch SGD.
+        Boucle d'entraînement principale (Mini-Batch SGD).
         """
         print(f"Starting training: {epochs} epochs, Batch size {self.batch_size}, LR {self.learning_rate}")
 
@@ -47,39 +41,38 @@ class Trainer:
             correct_predictions = 0
             total_samples = 0
             
-            # Utilisation de ta méthode interne de mini-batchs
             for x_batch, y_batch in self._get_mini_batches(x_train, y_train):
+                current_batch_size = len(x_batch)
                 
-                # 1. Forward (Training mode = True pour le Dropout)
+                # 1. Forward
                 predictions = self.network.forward(x_batch, training=True)
                 
-                # 2. Loss Calculation (Cross-Entropy)
-                # Gradient pour CrossEntropy+Softmax : (Pred - Target)
-                loss_grad = (predictions - y_batch) / self.batch_size
+                # 2. Calcul du gradient (Softmax + CrossEntropy combinés)
+                # Formule : (Pred - Target)
+                loss_grad = (predictions - y_batch) / current_batch_size
                 
-                # Cross-Entropy loss: -sum(y * log(pred))
-                # Add small epsilon to avoid log(0)
+                # 3. Calcul de la Loss (Pour l'affichage uniquement)
                 epsilon = 1e-15
                 predictions_clipped = np.clip(predictions, epsilon, 1 - epsilon)
-                batch_loss = -np.sum(y_batch * np.log(predictions_clipped)) / len(x_batch)
+                batch_loss = -np.sum(y_batch * np.log(predictions_clipped)) / current_batch_size
                 epoch_loss += batch_loss
                 
-                # 3. Accuracy Calculation (Logic Chess/Classification)
+                # 4. Calcul de l'Accuracy
                 pred_classes = np.argmax(predictions, axis=1)
                 true_classes = np.argmax(y_batch, axis=1)
                 correct_predictions += np.sum(pred_classes == true_classes)
                 
-                total_samples += len(x_batch)
+                total_samples += current_batch_size
                 
-                # 4. Backward & Update
-                # Le backward propage l'erreur et layer.py met à jour les poids
+                # 5. Backward & Update
                 self.network.backward(loss_grad, self.learning_rate)
 
-            # Calcul des stats de l'époque
-            avg_loss = epoch_loss / (len(x_train) / self.batch_size)
-            accuracy = correct_predictions / total_samples * 100
+            # Stats de l'époque
+            # Nombre de batchs moyen par époque pour la moyenne de la loss
+            num_batches = int(np.ceil(len(x_train) / self.batch_size))
+            avg_loss = epoch_loss / num_batches
+            accuracy = (correct_predictions / total_samples) * 100
             
-            # Gestion de la validation (si fournie)
             val_info = ""
             if x_val is not None and y_val is not None:
                 val_acc = self.evaluate(x_val, y_val)
@@ -87,21 +80,18 @@ class Trainer:
 
             print(f"Epoch {epoch+1}/{epochs} - Loss: {avg_loss:.5f} - Train Acc: {accuracy:.2f}% {val_info}")
             
-            # On garde l'historique
             self.history.append({'loss': avg_loss, 'accuracy': accuracy})
             
     def evaluate(self, x_val: np.ndarray, y_val: np.ndarray) -> float:
         """
-        Compute accuracy on validation set (No training, no dropout).
+        Calcule l'accuracy sur un set de validation (Sans dropout).
         """
-        # 1. Forward en mode 'training=False' (Désactive le Dropout)
         predictions = self.network.forward(x_val, training=False)
         
-        # 2. Accuracy Calculation
         pred_classes = np.argmax(predictions, axis=1)
         true_classes = np.argmax(y_val, axis=1)
         
         correct = np.sum(pred_classes == true_classes)
-        accuracy = correct / len(x_val) * 100
+        accuracy = (correct / len(x_val)) * 100
         
         return accuracy
